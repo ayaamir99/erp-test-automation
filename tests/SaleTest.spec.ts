@@ -1,23 +1,27 @@
 import { test, expect } from "../fixtures/authFixture";
 import { SaleInvoicePage } from "../pages/SaleInvoicePage";
+import { BaseInvoicePage } from "../pages/BaseInvoicePage";
 
 test.describe("Sale Invoice", () => {
   let invoicePage: SaleInvoicePage;
+  //let BasePage: BaseInvoicePage;
 
   test.beforeEach(async ({ authenticatedPage }) => {
     invoicePage = new SaleInvoicePage(authenticatedPage);
+    //BasePage = new BaseInvoicePage(authenticatedPage);
+
   });
-  test("Create and confirm a sale invoice", async () => {
+  /*test("Create and confirm a sale invoice", async () => {
     await invoicePage.navigate();
         console.log(`✅ Invoice created successfully`);
 
-});
+});*/
 
   test("Create and confirm a sale invoice", async () => {
     await invoicePage.navigate();
 
     // Fill invoice header
-    await invoicePage.selectCustomer("Azure Interior");
+    await invoicePage.selectPartner("Azure Interior");
     await invoicePage.setInvoiceDate("04/08/2026");
 
     // Add product lines
@@ -49,7 +53,7 @@ test.describe("Sale Invoice", () => {
   test("Create invoice and register payment", async () => {
     await invoicePage.navigate();
 
-    await invoicePage.selectCustomer("Azure Interior");
+    await invoicePage.selectPartner("Azure Interior");
     //await invoicePage.setInvoiceDate("04/08/2026");
     await invoicePage.addInvoiceLine("Product A", 1, 500.0);
 
@@ -63,7 +67,7 @@ test.describe("Sale Invoice", () => {
     const paidStatus = await invoicePage.getInvoiceStatus();
     expect(paidStatus.toLowerCase()).toContain("paid");
 
-    console.log(`✅ Invoice paid successfully`);
+    console.log(`✅ Invoice paid successfully`); 
   });
 
   /*test("Create invoice from Excel data", async () => {

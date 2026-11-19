@@ -25,6 +25,7 @@ export default defineConfig({
       "@pages/*": ["pages/*"],
       "@tests/*": ["tests/*"],
       "@fixtures/*": ["fixtures/*"]
+      
     },*/
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',

@@ -5,7 +5,7 @@ export class BaseInvoicePage extends Base_Test {
   readonly page: Page;
 
   // Form fields (common to both sale and purchase)
-  readonly partnerDropdown: Locator;
+  readonly customerDropdown: Locator;
   readonly invoiceDateInput: Locator;
   readonly dueDateInput: Locator;
   readonly productDropdown: Locator;
@@ -30,7 +30,7 @@ export class BaseInvoicePage extends Base_Test {
     this.page = page;
 
     // Using generic partner field that works for both customers and vendors
-    this.partnerDropdown   = page.locator('[id="supplier_id"]');
+    this.customerDropdown   = page.locator('[id="customer_id"]');
     this.invoiceDateInput   = page.locator('[name="invoice_date"]');
     this.dueDateInput       = page.locator('[name="invoice_date_due"]');
     this.productDropdown    = page.locator('.o_field_one2many .o_data_row:last-child [name="product_id"]');
@@ -56,8 +56,8 @@ export class BaseInvoicePage extends Base_Test {
 
   // Core invoice operations
   async selectPartner(partnerName: string) {
-    await this.partnerDropdown.click();
-    await this.partnerDropdown.fill(partnerName);
+    await this.customerDropdown.click();
+    await this.customerDropdown.fill(partnerName);
     await this.page.locator(`.o_dropdown_item:has-text("${partnerName}")`).first().click();
   }
 

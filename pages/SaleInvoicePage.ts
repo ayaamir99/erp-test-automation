@@ -11,7 +11,8 @@ export class SaleInvoicePage extends BaseInvoicePage {
   }
 
   // Legacy method name for backward compatibility
-  async selectCustomer(customerName: string) {
+  async selectPartner("ALI") {
+  
     await this.selectPartner(customerName);
   }
 }
