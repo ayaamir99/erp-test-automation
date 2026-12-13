@@ -33,7 +33,7 @@ test.describe("Sale Invoice", () => {
     await invoicePage.selectPartner("عميل نقدي");
 
     const search = invoicePage.page.getByPlaceholder("قم بالمسح أو اكتب كود المنتج");
-    await search.fill("");
+    await search.fill("1");
     await search.press("Enter");
     await invoicePage.page.waitForTimeout(1500);
 
