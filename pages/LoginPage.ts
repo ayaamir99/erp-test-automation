@@ -19,7 +19,9 @@ export default class LoginPage {
     await this.enterUserName(email);
     await this.enterPassword(password);
     await this.clickOnLoginButton();
-    await this.page.waitForLoadState("networkidle");
+    await this.page.waitForURL((url) => !url.pathname.endsWith("/login"), {
+      timeout: 60_000,
+    });
 
     const errorMessage = await this.getVisibleLoginError();
     if (errorMessage || this.page.url().includes("/login")) {

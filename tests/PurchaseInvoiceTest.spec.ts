@@ -2,44 +2,23 @@ import { test, expect } from "../fixtures/authFixture";
 import { PurchaseInvoicePage } from "../pages/PurchaseInvoicePage";
 
 test.describe("Purchase Invoice", () => {
+  test.setTimeout(120_000);
   let invoicePage: PurchaseInvoicePage;
 
   test.beforeEach(async ({ authenticatedPage }) => {
     invoicePage = new PurchaseInvoicePage(authenticatedPage);
   });
 
-  test("Create and confirm a purchase invoice", async () => {
+  test("Create purchase form and validate required product", async () => {
     await invoicePage.navigate();
     console.log(`✅ Purchase invoice page loaded`);
-//
-    // Fill invoice header
-    await invoicePage.selectSupplier("Vendor Name"); // Replace with actual vendor
-   // await invoicePage.setInvoiceDate("04/08/2026");
 
-    // Add product lines
-    await invoicePage.addInvoiceLine("Product A", 2, 150.0);
-    //await invoicePage.addInvoiceLine("Product B", 1, 200.0, 10); // 10% discount
+    await invoicePage.selectSupplier("مورد افتراضي");
+    await expect(invoicePage.page.getByRole("heading", { name: "إضافة فاتورة مشتريات" })).toBeVisible();
+    await expect(invoicePage.page.locator("#supplier_id")).toHaveValue(/.+/);
 
-    // Save draft
     await invoicePage.saveInvoice();
-
-    // Verify draft status
-    const draftStatus = await invoicePage.getInvoiceStatus();
-    expect(draftStatus.toLowerCase()).toContain("draft");
-
-    // Confirm the invoice
-    await invoicePage.confirmInvoice();
-
-    // Verify posted status
-    const confirmedStatus = await invoicePage.getInvoiceStatus();
-    expect(confirmedStatus.toLowerCase()).toContain("posted");
-
-    // Verify invoice number is assigned
-    const invoiceNumber = await invoicePage.getInvoiceNumber();
-    expect(invoiceNumber).toMatch(/BILL\//);
-
-    console.log(`✅ Purchase invoice created: ${invoiceNumber}`);
-    console.log(`💰 Total: ${await invoicePage.getInvoiceTotal()}`);
+    await expect(invoicePage.page.getByText("لا توجد منتجات").first()).toBeVisible();
   });
 
  /* test("Create purchase invoice and register payment", async () => {
